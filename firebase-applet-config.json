@@ -1,0 +1,9 @@
+{
+  "apiKey": "demo-api-key",
+  "authDomain": "unified-marketing-platform.firebaseapp.com",
+  "projectId": "unified-marketing-platform",
+  "storageBucket": "unified-marketing-platform.appspot.com",
+  "messagingSenderId": "123456789",
+  "appId": "1:123456789:web:abcdef",
+  "firestoreDatabaseId": "marketing"
+}

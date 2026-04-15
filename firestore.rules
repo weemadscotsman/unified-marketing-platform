@@ -1,0 +1,76 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(uid) {
+      return request.auth.uid == uid;
+    }
+    
+    function isValidCampaign() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['name', 'goal', 'tone', 'platforms', 'active', 'createdAt', 'uid'])
+        && data.name is string
+        && data.name.size() > 0
+        && data.goal is string;
+    }
+    
+    function isValidLead() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['name', 'status', 'dateAdded', 'uid'])
+        && data.name is string
+        && isOwner(data.uid);
+    }
+    
+    match /leads/{leadId} {
+      allow read: if isAuthenticated() && (isOwner(resource.data.uid) || resource.data.uid == request.auth.uid);
+      allow create: if isAuthenticated() && isValidLead();
+      allow update: if isAuthenticated() && isOwner(resource.data.uid);
+      allow delete: if isAuthenticated() && isOwner(resource.data.uid);
+    }
+    
+    match /campaigns/{campaignId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && isValidCampaign();
+      allow update: if isAuthenticated() && isOwner(resource.data.uid);
+      allow delete: if isAuthenticated() && isOwner(resource.data.uid);
+    }
+    
+    match /posts/{postId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated();
+      allow update: if isAuthenticated();
+      allow delete: if isAuthenticated();
+    }
+    
+    match /messages/{messageId} {
+      allow read: if isAuthenticated() && isOwner(resource.data.uid);
+      allow create: if isAuthenticated();
+      allow update: if isAuthenticated() && isOwner(resource.data.uid);
+    }
+    
+    match /contentQueue/{queueId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated();
+      allow update: if isAuthenticated();
+      allow delete: if isAuthenticated();
+    }
+    
+    match /attribution/{attrId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated();
+      allow update: if isAuthenticated();
+    }
+    
+    match /socialAccounts/{accountId} {
+      allow read: if isAuthenticated() && isOwner(resource.data.uid);
+      allow create: if isAuthenticated();
+      allow update: if isAuthenticated() && isOwner(resource.data.uid);
+      allow delete: if isAuthenticated() && isOwner(resource.data.uid);
+    }
+  }
+}
