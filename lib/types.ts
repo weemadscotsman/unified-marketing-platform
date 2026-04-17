@@ -22,7 +22,8 @@ export enum AIProvider {
   OpenAI = 'OpenAI',
   DeepSeek = 'DeepSeek',
   Kimi = 'Kimi',
-  OpenRouter = 'OpenRouter'
+  OpenRouter = 'OpenRouter',
+  MiniMax = 'MiniMax'
 }
 
 export enum LeadStage {
@@ -82,6 +83,7 @@ export interface BusinessProfile {
     deepSeekApiKey?: string;
     kimiApiKey?: string;
     openRouterApiKey?: string;
+    miniMaxApiKey?: string;
   };
   maddoxPlaybook: {
     volumeModeActive: boolean;
@@ -124,6 +126,7 @@ export interface StrategicPlan {
 
 export interface SocialPost {
   id: string;
+  uid?: string;
   campaignId: string;
   content: string;
   platform: Platform;

@@ -2,12 +2,16 @@ import { initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 import { getStorage } from 'firebase/storage';
-import firebaseConfig from '../firebase-applet-config.json';
+import _firebaseConfig from '../firebase-applet-config.json';
 
-const app = initializeApp(firebaseConfig);
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+export const firebaseConfig = _firebaseConfig;
+
+const app = initializeApp(_firebaseConfig);
+export const db = getFirestore(app, _firebaseConfig.firestoreDatabaseId || 'unified-platform');
 export const auth = getAuth(app);
 export const storage = getStorage(app);
+
+export { app };
 
 export enum OperationType {
   CREATE = 'create',
@@ -59,8 +63,6 @@ export function handleFirestoreError(error: unknown, operationType: OperationTyp
   console.error('Firestore Error: ', JSON.stringify(errInfo));
   throw new Error(JSON.stringify(errInfo));
 }
-
-export { app };
 
 // Notification support (using Firestore for real-time notifications)
 export const notifications = {
